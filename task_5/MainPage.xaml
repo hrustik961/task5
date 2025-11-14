@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="task_5.MainPage"  Title="Магазин">  
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <Label Text="Склад Магазину" 
+               FontSize="Title" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <Button x:Name="AddItemButton" 
+                    Text="+ Додати Новий Товар"
+                    Clicked="AddItemButton_Clicked"
+                    BackgroundColor="#3E8640" />
+
+            <Button x:Name="RemoveItemButton"
+                    Text="- Видалити Останній"
+                    Clicked="RemoveItemButton_Clicked"
+                    BackgroundColor="Maroon" />
+        </HorizontalStackLayout>
+
+        <BoxView HeightRequest="1" Color="LightGray" Margin="0, 5, 0, 5" />
+
+        <CollectionView x:Name="ProductsListView"
+                        ItemsSource="{Binding Items}"
+                        SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0, 5" BorderColor="Gray" CornerRadius="5">
+                        <StackLayout Spacing="5">
+                            <Label Text="{Binding Name}" 
+                                   FontSize="Medium" 
+                                   FontAttributes="Bold" />
+
+                            <Label Text="{Binding Source=., Path=GetInfo, StringFormat='Деталі: {0}'}" 
+                                   FontSize="Small" 
+                                   TextColor="Gray" />
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
